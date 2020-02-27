@@ -1,6 +1,6 @@
-#### There are multiple way to manage the bot as automatic service.
+**There are multiple ways to run the bot as an automatic service.**
 
-You can use a `Systemd` service with this file:
+You can create a systemd service with this file:
 ```
 [Unit]
 Description=XANA
@@ -18,7 +18,7 @@ WantedBy=multi-user.target
 
 ----
 
-You can use the programm `Supervisor`, here an example of the config you can use : 
+You can use the [Supervisor](http://supervisord.org/). Here's an example of the configuration file: 
 ```
 [program:bot]
 command=/home/azlux/botamusique/venv/bin/python /home/azlux/botamusique/bot.py -s **** -u *****-c Channel
