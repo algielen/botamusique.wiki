@@ -1,4 +1,8 @@
 Welcome to the botamusique wiki!
 
-Here some instructions for : 
+Functions of the bot explained:
+- [Playback mode](https://github.com/azlux/botamusique/wiki/Playback-mode-explained)
+- [Ducking](https://github.com/azlux/botamusique/wiki/Use-%22Ducking%22)
+
+Configure the bot: 
 - [Run botamusique as a daemon in the background](https://github.com/azlux/botamusique/wiki/AutoStart---AutoRestart)
