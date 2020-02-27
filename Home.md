@@ -1,4 +1,4 @@
 Welcome to the botamusique wiki!
 
 Here some instructions for : 
-- [creating a botamusique deamon](https://github.com/azlux/botamusique/wiki/AutoStart---AutoRestart)
+- [Run botamusique as a daemon in the background](https://github.com/azlux/botamusique/wiki/AutoStart---AutoRestart)
