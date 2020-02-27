@@ -13,4 +13,4 @@ ducking = True
 
 There are two parameters you can adjust in the configuration file and by command:
 - `ducking_volume` or `!duckv [volume]`: when ducking is triggered, the volume of the music.
-- `ducking_thresholg` or `!duckthres [threshold]`: the threshold of the intensity of people's voice. The default value is 3000. For relatively noisy environment, 7000 or even 9000 is needed to achieve a optimal performance.
+- `ducking_threshold` or `!duckthres [threshold]`: the intensity of people's voice needed to trigger ducking. The default value is 3000. For relatively noisy environment, 7000 or even 9000 is needed to achieve a optimal performance.
