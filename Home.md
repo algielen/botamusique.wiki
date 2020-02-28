@@ -5,4 +5,4 @@ Functions of the bot explained:
 - [Ducking](https://github.com/azlux/botamusique/wiki/Use-%22Ducking%22)
 
 Configure the bot: 
-- [Run botamusique as a daemon in the background](https://github.com/azlux/botamusique/wiki/AutoStart---AutoRestart)
+- [Run botamusique as a daemon in the background](https://github.com/azlux/botamusique/wiki/Run-botamusique-as-a-daemon-In-the-background)
