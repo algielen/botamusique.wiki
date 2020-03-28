@@ -60,7 +60,7 @@ The underlined part is the shorthand for that command. For example, you can type
              <li><b>!update </b> - update the bot</li>
              <li><b>!userban </b> {user}  - ban a user</li>
              <li><b>!userunban </b> {user}  - unban a user</li>
-             <li><b>!urlbanlist </b> {url}  - list banned url</li>
+             <li><b>!urlbanlist </b>  - list banned url</li>
              <li><b>!urlban </b> [{url}]  - ban {url} (or current item's url by default) and remove this url from the library.</li>
              <li><b>!urlunban </b> {url}  - unban {url}</li>
              <li><b>!rescan </b> {url}  - rebuild local music file cache</li>
