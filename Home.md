@@ -2,7 +2,7 @@ Welcome to the botamusique wiki!
 
 Functions of the bot explained:
 - [Playback mode](https://github.com/azlux/botamusique/wiki/Playback-mode-explained)
-- [Supported commands](https://github.com/azlux/botamusique/wiki/Command-Help)
+- [Command help and examples](https://github.com/azlux/botamusique/wiki/Command-Help-and-Examples)
 - [Web interface](https://github.com/azlux/botamusique/wiki/Web-interface-walk-through)
 - [Ducking](https://github.com/azlux/botamusique/wiki/Use-%22Ducking%22)
 
