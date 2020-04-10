@@ -10,7 +10,6 @@ To music: !q
 1 (File) Vitamin String Quartet - Boulevard of Broken Dreams
 2 (File) Vitamin String Quartet - Windows
 3 (File) Vitamin String Quartet - My All
-
 ```
 
 ### Add Files or Folders
