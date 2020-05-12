@@ -8,3 +8,4 @@ Functions of the bot explained:
 
 Configure the bot: 
 - [Run botamusique as a daemon in the background](https://github.com/azlux/botamusique/wiki/Run-botamusique-as-a-daemon-In-the-background)
+- [Run botamusique behind a reverse-proxy](https://github.com/azlux/botamusique/wiki/Reverse-proxy-configuration)
