@@ -17,4 +17,4 @@ If you are lazy like me, you can add them to `Scripts` folder in python3 folder.
 
 ### 64bits Python version
 - Go on https://ci.appveyor.com/project/rillian/opus -> "ReleaseDLL; Platform: x64" -> "Artifacts" -> Download the "opus.zip", DLL is compressed inside.
-- `libwinpthread-1.dll` and `libgcc_s_seh-1.dll` can be found here : https://github.com/ChillerDragon/ddnet-9.0.2-dummys/tree/master/other/opus/windows/lib64
+- `libwinpthread-1.dll` and `libgcc_s_seh-1.dll` can be found in to [the MinGW bin folder](https://sourceforge.net/projects/mingw-w64/). Copy are [here](https://github.com/ChillerDragon/ddnet-9.0.2-dummys/tree/master/other/opus/windows/lib64)
