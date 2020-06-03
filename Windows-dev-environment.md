@@ -7,9 +7,10 @@ magic DLL can be obtain with `pip3 install python-magic-bin`
 
 ## Opus
 You need DLL from opuslib:
-- opus.dll (renamed from libopus-0.dll)
-- libwinpthread-1.dll
-- libgcc_s_sjlj-1.dll (libgcc_s_seh-1.dll in case of 64bits)
+- `opus.dll` (renamed from `libopus-0.dll`)
+- `libwinpthread-1.dll`
+- `libgcc_s_sjlj-1.dll` (`libgcc_s_seh-1.dll` in case of 64bits)
+If you are lazy like me, you can add them to `Scripts` folder in python3 folder. (DLL need to be on windows PATH variable)
 
 ### 32bits Python version
 - opus DLL can be obtained from the 'opusfile' download at http://opus-codec.org/downloads/
