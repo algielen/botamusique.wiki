@@ -21,11 +21,12 @@ WantedBy=multi-user.target
 You can use the [Supervisor](http://supervisord.org/). Here's an example of the configuration file: 
 ```
 [program:bot]
-command=/home/azlux/botamusique/venv/bin/python /home/azlux/botamusique/bot.py -s **** -u *****-c Channel
+command={path to the bot}/venv/bin/python {path to the bot}/mumbleBot.py --config {path to the bot}/cinfiguration.ini
 autostart=true
 autorestart=true
 startretries=10
 startsecs=10
 stopwaitsecs=5
-user=azlux
+user={user name}
+environment=HOME='/home/{user name}'
 ```
