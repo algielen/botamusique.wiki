@@ -1,5 +1,9 @@
 Like standard install, use a reverse-proxy (like nginx) to expose the webinterface. [See this wiki page](https://github.com/azlux/botamusique/wiki/Reverse-proxy-configuration)
 
+Docker Hub have 2 tags:
+- `lastest` (default tag) for stable version
+- `testing` for last commit version
+
 For 2 bot sharing the same music database, here the docker-compose example:
 ```
 services:
