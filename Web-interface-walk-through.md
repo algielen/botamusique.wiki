@@ -1,3 +1,5 @@
+Warning: This page is outdated.
+
 The web interface comprises two sections: **Playlist** and **Music Library**.
 
 ## Playlist section
