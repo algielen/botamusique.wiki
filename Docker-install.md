@@ -1,5 +1,10 @@
-Like standard install, use a reverse-proxy (like nginx) to expose the webinterface. [See this wiki page](https://github.com/azlux/botamusique/wiki/Reverse-proxy-configuration)
+## 2 ways to get the bot up !
+1. [Docker Hub](#docker-hub)
+2. [Build Docker image](#self-building-the-bot)
 
+Like all web services, use a reverse-proxy (like nginx) to expose the webinterface. [See this wiki page](https://github.com/azlux/botamusique/wiki/Reverse-proxy-configuration)
+
+### Docker Hub
 Docker Hub have 2 tags:
 - `lastest` (default tag) for stable version
 - `testing` for last commit version
@@ -41,3 +46,14 @@ services:
             - ../data/botamusique/config:/config
         cpus: 2    
 ```
+
+### Self building the bot
+After cloning the repository, use the `Dockerfile.local` file to build the image based on last commit.
+```
+docker build -f Dockerfile.local .
+```
+Or 
+```
+docker build -f Dockerfile.local --build-arg VERSION="7.1" .
+```
+To build a specific bot version (or commit hash)
