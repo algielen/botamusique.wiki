@@ -6,11 +6,11 @@ You can create a systemd service with this file:
 Description=XANA
 
 [Service]
-ExecStart=/home/azlux/botamusique/venv/bin/python /home/azlux/botamusique/mumbleBot.py -s mumble.*******.net -u XANA -c Bots
+ExecStart=/home/azlux/botamusique/venv/bin/python /home/azlux/botamusique/mumbleBot.py -s azlux.fr -u XANA -c Bots
 Restart=always
 Type=simple
 RestartSec=15s
-WorkingDirectory=/home/az/botamusique
+WorkingDirectory=/home/azlux/botamusique
 
 [Install]
 WantedBy=multi-user.target
