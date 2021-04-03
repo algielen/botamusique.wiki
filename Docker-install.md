@@ -1,7 +1,7 @@
 ## 2 ways to get the bot up !
 1. [Docker Hub](#docker-hub)
 2. [Build Docker image](#self-building-the-bot)
-3. [All environments variables][#environments-variables]
+3. [All environments variables](#environments-variables)
 
 Like all web services, use a reverse-proxy (like nginx) to expose the webinterface. [See this wiki page](https://github.com/azlux/botamusique/wiki/Reverse-proxy-configuration)
 
