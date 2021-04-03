@@ -61,7 +61,7 @@ To build a specific bot version (or commit hash)
 
 ### Environments Variables
 
-Variables and CLI equivalent (see CLI parameters wiki):
+Variables and CLI equivalent (see [CLI parameters wiki](https://github.com/azlux/botamusique/wiki/CLI-parameters)):
 - `BAM_DB` = `--db`
 - `BAM_MUSIC_DB` = `--music-db`
 - `BAM_MUMBLE_SERVER` = `--server`
