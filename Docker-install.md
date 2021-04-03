@@ -1,6 +1,7 @@
 ## 2 ways to get the bot up !
 1. [Docker Hub](#docker-hub)
 2. [Build Docker image](#self-building-the-bot)
+3. [All environments variables][#environments-variables]
 
 Like all web services, use a reverse-proxy (like nginx) to expose the webinterface. [See this wiki page](https://github.com/azlux/botamusique/wiki/Reverse-proxy-configuration)
 
@@ -57,3 +58,18 @@ Or
 docker build -f Dockerfile.local --build-arg VERSION="7.1" .
 ```
 To build a specific bot version (or commit hash)
+
+### Environments Variables
+
+Variables and CLI equivalent (see CLI parameters wiki):
+- `BAM_DB` = `--db`
+- `BAM_MUSIC_DB` = `--music-db`
+- `BAM_MUMBLE_SERVER` = `--server`
+- `BAM_MUMBLE_PASSWORD` = `--password`
+- `BAM_MUMBLE_PORT` = `--port`
+- `BAM_USER` = `--user`
+- `BAM_TOKENS` = `--tokens`
+- `BAM_CHANNEL` = `--channel`
+- `BAM_CERTIFICATE` = `--cert`
+- `BAM_VERBOSE` = `--verbose`
+- `BAM_CONFIG_file` = `--config`
