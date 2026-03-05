@@ -3,7 +3,7 @@ On Windows, setting up the bot is a lot harder than Linux(like Debian)
 Two libraries will have different install method compared to Linux : Magic and Opus
 
 ## Magic
-magic DLL can be obtain with `pip3 install python-magic-bin`
+magic DLL can be obtained simply with `uv sync dev`
 
 ## Opus
 You need DLL from opuslib:

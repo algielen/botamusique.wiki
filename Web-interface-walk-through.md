@@ -11,7 +11,7 @@ As seen from the screenshot, the main body is the playlist the bot is playing, w
 
 - Three controls button in the box "1" can be used to *resume, pause and stop* playing. 
 
-- Buttons in box (2) are playback mode options, from left to right are *one-shot mode, random mode, repeat mode, and auto-play mode*. Their differences are noted in [Playback mode explained](https://github.com/azlux/botamusique/wiki/Playback-mode-explained.)
+- Buttons in box (2) are playback mode options, from left to right are *one-shot mode, random mode, repeat mode, and auto-play mode*. Their differences are noted in [Playback mode explained](https://github.com/algielen/botamusique/wiki/Playback-mode-explained.)
 
 - Buttons in box (3) are volume control buttons. Each of them will increase or decrease the volume by 5.
 

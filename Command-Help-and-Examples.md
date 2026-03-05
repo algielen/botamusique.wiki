@@ -81,7 +81,7 @@ Use `!playlist {playlist_url}`.
 Use `!radio {radio}`.
 
 ### Manage Music by Tagging
-Tagging feature allows you to attach a tag to some files and add them to the playlist all at once. This can be done intuitively with the help of the [web interface](https://github.com/azlux/botamusique/wiki/Web-interface-walk-through).
+Tagging feature allows you to attach a tag to some files and add them to the playlist all at once. This can be done intuitively with the help of the [web interface](https://github.com/algielen/botamusique/wiki/Web-interface-walk-through).
 
 Adding tags to a song on the playlist:
 ```

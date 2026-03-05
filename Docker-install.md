@@ -3,25 +3,25 @@
 2. [Build Docker image](#self-building-the-bot)
 3. [All environments variables](#environments-variables)
 
-Like all web services, use a reverse-proxy (like nginx) to expose the webinterface. [See this wiki page](https://github.com/azlux/botamusique/wiki/Reverse-proxy-configuration)
+Like all web services, use a reverse-proxy (like nginx) to expose the webinterface. [See this wiki page](https://github.com/algielen/botamusique/wiki/Reverse-proxy-configuration)
 
 ### Docker Hub
-Docker Hub have 2 tags:
-- `lastest` (default tag) for stable version
-- `testing` for last commit version
+Docker Hub has these tags:
+- `latest` (default tag) for stable version
+- `8.5.0` for the release 8.5.0, and so forth
 
-For 2 bot sharing the same music database, here the docker-compose example:
+For 2 bots sharing the same music database, here the docker-compose example:
 ```
 services:
     xana:
-        image: azlux/botamusique
+        image: algielen/botamusique
         container_name: XANA
         hostname: XANA
         restart: on-failure
         expose:
             - 8181
         environment:
-            BAM_CONFIG_file: /config/xana.ini
+            BAM_CONFIG_FILE: /config/xana.ini
             BAM_CERTIFICATE: /config/xana.pem
             BAM_MUSIC_DB: /config/music.db
             BAM_DB: /config/setting-xana.db
@@ -31,14 +31,14 @@ services:
         cpus: 2
     
     glados:
-        image: azlux/botamusique
+        image: algielen/botamusique
         container_name: GlaDoS
         hostname: GlaDoS
         restart: on-failure
         expose:
             - 8181
         environment:
-            BAM_CONFIG_file: /config/glados.ini
+            BAM_CONFIG_FILE: /config/glados.ini
             BAM_CERTIFICATE: /config/glados.pem
             BAM_MUSIC_DB: /config/music.db
             BAM_DB: /config/setting-glados.db
@@ -51,17 +51,12 @@ services:
 ### Self building the bot
 After cloning the repository, use the `Dockerfile.local` file to build the image based on last commit.
 ```
-docker build -f Dockerfile.local .
+docker build --tag algielen/botamusique -f Dockerfile .
 ```
-Or 
-```
-docker build -f Dockerfile.local --build-arg VERSION="7.1" .
-```
-To build a specific bot version (or commit hash)
 
 ### Environments Variables
 
-Variables and CLI equivalent (see [CLI parameters wiki](https://github.com/azlux/botamusique/wiki/CLI-parameters)):
+Variables and CLI equivalent (see [CLI parameters wiki](https://github.com/algielen/botamusique/wiki/CLI-parameters)):
 - `BAM_DB` = `--db`
 - `BAM_MUSIC_DB` = `--music-db`
 - `BAM_MUMBLE_SERVER` = `--server`
@@ -72,4 +67,4 @@ Variables and CLI equivalent (see [CLI parameters wiki](https://github.com/azlux
 - `BAM_CHANNEL` = `--channel`
 - `BAM_CERTIFICATE` = `--cert`
 - `BAM_VERBOSE` = `--verbose`
-- `BAM_CONFIG_file` = `--config`
+- `BAM_CONFIG_FILE` = `--config`
