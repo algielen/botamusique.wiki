@@ -1,26 +1,43 @@
-We provide three auth methods for the web interface.
+The web interface is disabled by default. Enable it with `[webinterface] enabled = True`.
+Set `access_address` to the URL users should open. Use HTTPS when exposing it through
+a reverse proxy, and choose a private `flask_secret` value.
 
-## Token
-Users need to send `!web` to the bot, and the bot will respond with a URL with a "token" in it. Users can access the web interface by clicking at that link or type the token in the login webpage.
+## Token (default)
 
-To use token auth method, you need to set
-```
+```ini
 [webinterface]
 auth_method = token
+web_access_requires_registration = True
+token_ttl = 604800
 ```
 
-All users can use `!web` to gain access to the web interface. If you'd like to restrict it, please use the password auth method described below.
+Send `!web` privately to obtain an access URL. By default the requester must have a
+registered account on the Mumble server. Setting `web_access_requires_registration`
+to `False` also allows unregistered guests to request tokens.
+
+Tokens expire after `token_ttl` seconds (seven days by default). Requesting a new
+URL revokes the user's previous token and browser sessions based on it. Keep access
+URLs private. Only token hashes are stored in the settings database.
 
 ## Password
-Users will be asked for a password when accessing the web interface.
 
-You need to set the default user name and password in the configuration file.
-```
+```ini
 [webinterface]
 auth_method = password
-username = {username}
-password = {password}
+user = admin
+password = choose-a-private-password
 ```
 
-You can add users by `!webadduser {mumble username}`. Then that user should specify a password by `!password {password}`.
-After these steps, users can log in to the web interface with their mumble usernames and the password they set.
+This configures HTTP Basic authentication. The setting is `user`, not `username`.
+Use HTTPS to protect credentials in transit.
+
+An administrator can allow additional Mumble usernames with `!webuseradd <name>`.
+Each user sends `!password <password>` privately to the bot, then signs in with
+that Mumble username and password. Administrators can inspect and remove access
+with `!webuserlist` and `!webuserdel <name>`.
+
+## None
+
+`auth_method = none` disables authentication. Use it only for an intentionally
+trusted, restricted deployment; every client that can reach the interface can
+control it. Startup logs warn when authentication is disabled.

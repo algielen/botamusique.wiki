@@ -1,4 +1,4 @@
-Warning: This page is outdated.
+The screenshots below show an older layout; the described controls remain a guide to the interface. See [Authentication](Web-interface-auth-methods) for current access settings.
 
 The web interface comprises two sections: **Playlist** and **Music Library**.
 
@@ -11,7 +11,7 @@ As seen from the screenshot, the main body is the playlist the bot is playing, w
 
 - Three controls button in the box "1" can be used to *resume, pause and stop* playing. 
 
-- Buttons in box (2) are playback mode options, from left to right are *one-shot mode, random mode, repeat mode, and auto-play mode*. Their differences are noted in [Playback mode explained](https://github.com/algielen/botamusique/wiki/Playback-mode-explained.)
+- Buttons in box (2) are playback mode options, from left to right are *one-shot mode, random mode, repeat mode, and auto-play mode*. Their differences are noted in [Playback mode explained](https://github.com/algielen/botamusique/wiki/Playback-mode-explained)
 
 - Buttons in box (3) are volume control buttons. Each of them will increase or decrease the volume by 5.
 
@@ -47,7 +47,7 @@ Actions you can do to an item are shown near (5). They are, from left to right,
 
 - **Download this item**.
 
-- **Remove this item from the library**. This will directly remove the song file of an item from your hard drive by invoking the `rm` of your file system.
+- **Remove this item from the library**. For local files this deletes the stored file, subject to the configured deletion policy and safe-path checks. Empty folders are retained.
 
 If you move your cursor to the thumbnail (6) of an item, it will become a play button. This button is served as a "preview" function. Once you click, it will add this item below the item being played now on the playlist, and start playing this item immediately.
 
@@ -58,9 +58,9 @@ Button group (8) lists actions that apply to all items that match your criteria,
 The rest of the Music Library is forms used to add items into the music library.
 ![Forms](https://user-images.githubusercontent.com/2306637/77824296-9fba8900-713c-11ea-8da7-10e735a0313a.png)
 
-- The *Upload File* form allows one to upload files to your music folder. You can select multiple files in the file selection dialog. The `Upload To` input box specifies where to store these files. It can be an existed folder, or the bot will create one if it does not exist.
+- The *Upload File* form allows one to upload files to your music folder. You can select multiple files in the file selection dialog. The `Upload To` input box specifies where to store these files. Select an existing folder label, or enter a new single folder name. The bot chooses a generated storage directory for new labels and generated filenames for uploads; original filenames become display titles. Arbitrary filesystem paths are not accepted. See [Local music storage](Local-music-storage) for backups and migration.
 
-- The *Add URL* and *Add Radio* forms are used to add youtube, SoundCloud links (or other types of links, as long as youtube-dl supports) and radio links. It will be added to the library and the bottom of the playlist. However, you need to refresh the webpage to see them in the library.
+- The *Add URL* and *Add Radio* forms are used to add youtube, SoundCloud links (or other types of links, as long as yt-dlp supports) and radio links. It will be added to the library and the bottom of the playlist. However, you need to refresh the webpage to see them in the library.
 
 ## Change the theme
 

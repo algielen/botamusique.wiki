@@ -1,31 +1,30 @@
-Important part to check :
+The application supports a URL prefix through `X-Script-Name`, the external scheme
+through `X-Scheme`, and the client address through `X-Real-IP`.
 
-- `include proxy_params;` default snippet to set X-Real-IP and X-Forwarded-For headers.
-- `X-Script-Name` header because I use sub-folder in my config.
-- In the bot config `[webinterface]`, `is_web_proxified` must be `True` to make the bot using the headers.
+Example nginx location inside an existing HTTPS server block:
 
----
-Nginx config exemple:
+```nginx
+location /xana {
+    proxy_pass http://127.0.0.1:8181;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Scheme $scheme;
+    proxy_set_header X-Script-Name /xana;
+}
 ```
-server mumble.azlux.fr
-[...]
-        location /xana {
-                proxy_pass http://10.0.3.2:8181;
-                include snippets/proxy;
-                proxy_set_header X-Script-Name /xana;
-        }
 
-        location /glados {
-                proxy_pass http://10.0.3.2:8182;
-                include snippets/proxy;
-                proxy_set_header X-Script-Name /glados;
-        }
+Configure the bot:
+
+```ini
+[webinterface]
+enabled = True
+is_web_proxified = True
+listening_addr = 127.0.0.1
+listening_port = 8181
+access_address = https://music.example.com/xana
 ```
-with /etc/nginx/snippets/proxy is
-```
-include proxy_params;
-proxy_set_header Upgrade $http_upgrade;
-proxy_set_header Connection "upgrade";
-proxy_http_version 1.1;
-port_in_redirect off;
-```
+
+Keep the backend reachable only by your trusted proxy. For a proxy in another
+container, use a private shared network and the bot's container address instead of
+loopback. Configure [authentication](Web-interface-auth-methods) for users.

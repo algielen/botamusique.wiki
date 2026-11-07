@@ -6,7 +6,7 @@ You can create a systemd service with this file:
 Description=XANA
 
 [Service]
-ExecStart=/home/algielen/botamusique/venv/bin/python /home/algielen/botamusique/mumbleBot.py -s azlux.fr -u XANA -c Bots
+ExecStart=/home/algielen/botamusique/.venv/bin/botamusique --config /home/algielen/botamusique/configuration.ini -s azlux.fr -u XANA -c Bots
 Restart=always
 Type=simple
 RestartSec=15s
@@ -21,7 +21,7 @@ WantedBy=multi-user.target
 You can use the [Supervisor](http://supervisord.org/). Here's an example of the configuration file: 
 ```
 [program:bot]
-command={path to the bot}/venv/bin/python {path to the bot}/mumbleBot.py --config {path to the bot}/cinfiguration.ini
+command=/path/to/botamusique/.venv/bin/botamusique --config /path/to/botamusique/configuration.ini
 autostart=true
 autorestart=true
 startretries=10

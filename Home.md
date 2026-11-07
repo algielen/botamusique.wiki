@@ -1,10 +1,11 @@
 Welcome to the botamusique wiki!
 
 Functions of the bot explained:
+- [Local music storage, folders, uploads and backups](Local-music-storage)
 - [Playback mode](https://github.com/algielen/botamusique/wiki/Playback-mode-explained)
 - [Command help and examples](https://github.com/algielen/botamusique/wiki/Command-Help-and-Examples)
 - [Web interface](https://github.com/algielen/botamusique/wiki/Web-interface-walk-through)
-- [Ducking](https://github.com/algielen/botamusique/wiki/Use-%22Ducking%22)
+- [Ducking](https://github.com/algielen/botamusique/wiki/Use-Ducking)
 
 Configure the bot: 
 - [Run botamusique as a daemon in the background](https://github.com/algielen/botamusique/wiki/Run-botamusique-as-a-daemon-In-the-background)

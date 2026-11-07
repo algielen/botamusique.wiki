@@ -1,20 +1,28 @@
-On Windows, setting up the bot is a lot harder than Linux(like Debian)
+## Requirements
 
-Two libraries will have different install method compared to Linux : Magic and Opus
+Use Python 3.14 or newer, uv, FFmpeg, and an Opus library matching your Python
+architecture. Run commands below in PowerShell from the source checkout.
 
-## Magic
-magic DLL can be obtained simply with `uv sync dev`
+```powershell
+uv sync --dev
+uv run --group build python scripts/build.py
+Copy-Item configuration.example.ini configuration.ini
+uv run botamusique --config configuration.ini
+```
 
-## Opus
-You need DLL from opuslib:
-- `opus.dll` (renamed from `libopus-0.dll`)
-- `libwinpthread-1.dll`
-- `libgcc_s_sjlj-1.dll` (`libgcc_s_seh-1.dll` in case of 64bits)
-If you are lazy like me, you can add them to `Scripts` folder in python3 folder. (DLL need to be on windows PATH variable)
+Edit `configuration.ini` before starting the bot, especially the Mumble server and
+music and temporary folders. Choose a writable Windows temporary directory instead
+of the default `/tmp/`.
 
-### 32bits Python version
-- opus DLL can be obtained from the 'opusfile' download at http://opus-codec.org/downloads/
+Current releases use `filetype`; the old python-magic/libmagic DLL setup is no
+longer required. If Opus cannot be found, install its DLL and any runtime dependencies
+for the same architecture as Python, and make them discoverable by the Opus loader.
+FFmpeg must be available on `PATH`.
 
-### 64bits Python version
-- Go on https://ci.appveyor.com/project/rillian/opus -> "ReleaseDLL; Platform: x64" -> "Artifacts" -> Download the "opus.zip", DLL is compressed inside.
-- `libwinpthread-1.dll` and `libgcc_s_seh-1.dll` can be found in to [the MinGW bin folder](https://sourceforge.net/projects/mingw-w64/). Copy are [here](https://github.com/ChillerDragon/ddnet-9.0.2-dummys/tree/master/other/opus/windows/lib64)
+To run the tests:
+
+```powershell
+uv run pytest tests/ --basetemp=tmp/pytest-windows
+```
+
+Use a fresh `--basetemp` path if a previous test directory is inaccessible.

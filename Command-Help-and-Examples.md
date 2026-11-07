@@ -12,53 +12,33 @@ To music: !q
 3 (File) Vitamin String Quartet - My All
 ```
 
-### Add Files or Folders
-Use `!file {path/keyword/folder}` to add a file whose path is {path} or contains {keyword}.
-Example:
-```
-To music: !file vsq/Vitamin String Quartet - Yellow (The Section).mp3
-(Private) botamusique: Added Vitamin String Quartet - Yellow added by Terry.
+### Discover folders and add local music
 
-To music: !file Yellow
-(Private) botamusique: Added Vitamin String Quartet - Yellow added by Terry.
+`!listfolder` is available in the updated source checkout; older releases may not include it yet.
 
-To music: !file vsq/
-(Channel) botamusique: Multiple items added:
-Boulevard of Broken Dreams (vsq/Vitamin String Quartet - Boulevard Of Broken Dreams.mp3)
-Windows (vsq/Vitamin String Quartet - Windows (Tom Tally).mp3)
-Yes (vsq/Vitamin String Quartet - Yes.mp3)
-Yellow (vsq/Vitamin String Quartet - Yellow (The Section).mp3)
-...
+Use `!listfolder` to see available folders, or `!listfolder ^Jazz` to filter their
+public names with a case-sensitive regular expression. Root is shown as `(root) (.)`.
+Up to 50 matches are shown; narrow the pattern when entries are omitted.
+
+```text
+!listfolder
+!file Jazz
+!file .
 ```
 
-If multiple files match the {keyword}, the results will be save in a *shortlist*, and you can select files you want from the short list:
-```
-To music: !file Vitamin
-(Private) botamusique: File not found! Possible candidates:
-1 - Boulevard of Broken Dreams (vsq/Vitamin String Quartet - Boulevard Of Broken Dreams.mp3)
-2 - Windows (vsq/Vitamin String Quartet - Windows (Tom Tally).mp3)
-3 - My All (vsq/Vitamin String Quartet - My All.mp3)
-4 - Yellow (vsq/Vitamin String Quartet - Yellow (The Section).mp3)
-...
-Use !sl {indexes} to play the item you want.
+`!file Jazz` adds the indexed music in that folder and its subfolders. Use the exact
+listed label or relative folder name without a trailing slash. `!file .` adds all
+indexed local music. Folder numbers cannot be used with `!sl`; listing folders
+leaves the current song shortlist unchanged.
 
-To music: !sl 4
-(Channel) botamusique: Added Vitamin String Quartet - Yellow added by Terry.
-```
+For individual songs, `!file Yellow` matches a title, first exactly and then by
+keyword. Multiple matches produce a song shortlist; use `!sl 4` to select its fourth
+entry. `!listfile [pattern]` lists files, optionally matching a case-sensitive regex
+against their titles. `!filematch <pattern>` adds all matching titles.
 
-Use `!listfile {pattern}`(or `!li`, `!list`) to see a list of files that match regular expression or keyword {pattern}.
-Then you can add that 
-Example:
-```
-To music: !li
-(Private) botamusique: Found:
-1 - Boulevard of Broken Dreams (vsq/Vitamin String Quartet - Boulevard Of Broken Dreams.mp3)
-2 - Windows (vsq/Vitamin String Quartet - Windows (Tom Tally).mp3)
-3 - My All (vsq/Vitamin String Quartet - My All.mp3)
-4 - Yellow (vsq/Vitamin String Quartet - Yellow (The Section).mp3)
-...
-Use !sl {indexes} to play the item you want.
-```
+Use the full `!listfile` command: `!li` and `!list` are now ambiguous with
+`!listfolder`. See [Local music storage](Local-music-storage) for upload, backup,
+and upgrade details.
 
 ### Add Music from URLs
 ```
@@ -70,9 +50,9 @@ To music: !q
 1 ...
 2 (File) Vitamin String Quartet - Shallow
 ```
-We use Youtube-dl to process URL, so multiple websites like Youtube, SoundCloud are supported. See the full list of supported sites [here](https://ytdl-org.github.io/youtube-dl/supportedsites.html), but please also be noted that not all of them work.
+URLs are processed with yt-dlp, including YouTube and SoundCloud. Site support depends on the installed yt-dlp version.
 
-Sometimes, Youtube would update its player. In this case, downloads will fail and you need to update your youtube-dl, or use the auto-update command `!update`.
+Sometimes, Youtube would update its player. In this case, downloads will fail and you need to update yt-dlp, or ask an administrator to run `!update`. This updates and reloads yt-dlp; updating the bot itself requires reinstalling the release, updating the source checkout, or replacing the container.
 
 ### Add Youtube Playlist
 Use `!playlist {playlist_url}`.
@@ -116,11 +96,13 @@ item once played), <i>repeat</i> (looping through the playlist), <i>random</i> (
 <i>autoplay</i> (randomly grab something from the music library).
 
 ## Commands
-The underlined part is the shorthand for that command. For example, you can type `!st` instead of `!stop`.
+
+Defaults shown below can be customized in `[commands]`. Partial names work only when unambiguous.
 
 <b>Control</b>
 <ul>
-<li> <b>!play </b> (or <b>!p</b>) [{num}] - resume from pausing / start to play (the num-th song is num if given) </li>
+<li> <b>!<u>w</u>eb</b> - get the URL of the web interface, if enabled. </li>
+<li> <b>!play </b> (or <b>!p</b>) [{num}] [{start_from}] - resume from pausing / start to play (the num-th song is num if given) </li>
 <li> <b>!<u>pa</u>use </b> - pause </li>
 <li> <b>!<u>st</u>op </b> - stop playing </li>
 <li> <b>!<u>sk</u>ip </b> - jump to the next song </li>
@@ -130,7 +112,7 @@ The underlined part is the shorthand for that command. For example, you can type
 item once played), <i>repeat</i> (looping through the playlist), <i>random</i> (randomize the playlist),
 <i>autoplay</i> (randomly grab something from the music library).</li>
 <li> <b>!duck </b> on/off - enable or disable ducking function </li>
-<li> <b>!duckv </b> - set the volume of the bot when ducking is activated </li>
+<li> <b>!duckv </b> {volume} - set the volume of the bot when ducking is activated </li>
 <li> <b>!<u>duckt</u>hres </b> - set the threshold of volume to activate ducking (3000 by default) </li>
 <li> <b>!<u>o</u>ust </b> - stop playing and go to default channel </li>
 </ul>
@@ -139,12 +121,12 @@ item once played), <i>repeat</i> (looping through the playlist), <i>random</i> (
 <li> <b>!<u>n</u>ow </b> (or <b>!np</b>) - display the current song </li>
 <li> <b>!<u>q</u>ueue </b> - display items in the playlist </li>
 <li> <b>!<u>t</u>ag </b> {tags} - add all items with tags {tags}, tags separated by ",". </li>
-<li> <b>!file </b>(or <b>!f</b>) {path/folder/keyword} - add a single file to the playlist by its path or keyword in its path. </li>
+<li> <b>!file </b>(or <b>!f</b>) {title/folder/keyword} - add music by title, title keyword, or an enumerated folder label. </li>
 <li> <b>!<u>filem</u>atch </b>(or <b>!fm</b>) {pattern} - add all files that match regex {pattern} </li>
 <li> <b>!<u>ur</u>l </b> {url} - add Youtube or SoundCloud music </li>
 <li> <b>!<u>playl</u>ist </b> {url} [{offset}] - add all items in a Youtube or SoundCloud playlist, and start with the {offset}-th item </li>
 <li> <b>!<u>rad</u>io </b> {url} - append a radio {url} to the playlist </li>
-<li> <b>!<u>rbq</u>uery </b> {keyword} - query http://www.radio-browser.info for a radio station </li>
+<li> <b>!<u>rbq</u>uery </b> {keyword} - query https://www.radio-browser.info for a radio station </li>
 <li> <b>!<u>rbp</u>lay </b> {id} - play a radio station with {id} (eg. !rbplay 96746) </li>
 <li> <b>!<u>ys</u>earch </b> {keywords} - query youtube. Use <i>!ysearch -n</i> to turn the page. </li>
 <li> <b>!<u>yp</u>lay </b> {keywords} - add the first search result of {keywords} into the playlist.</li>
@@ -156,7 +138,8 @@ item once played), <i>repeat</i> (looping through the playlist), <i>random</i> (
 <b>Music Library</b>
 <ul>
 <li> <b>!<u>se</u>arch </b> {keywords} - find item with {keywords} in the music library, keywords separated by space.</li>
-<li> <b>!<u>li</u>stfile </b> [{pattern}] - display list of available files (whose paths match the regex pattern if {pattern} is given) </li>
+<li> <b>!<u>listfolder</u></b> [{pattern}] - display available folders, optionally filtered by regex. </li>
+<li> <b>!<u>li</u>stfile </b> [{pattern}] - display list of available files (whose titles match the regex pattern if {pattern} is given) </li>
 <li> <b>!<u>addt</u>ag </b> [{index}] {tags} - add {tags} to {index}-th(current song if {index} is omitted) item on the playlist, tags separated by ",". </li>
 <li> <b>!<u>addt</u>ag </b> * {tags} - add {tags} to all items on the playlist. </li>
 <li> <b>!<u>un</u>tag </b> [{index/*}] {tags}/* - remove {tags}/all tags from {index}-th(current song if {index} is omitted) item on the playlist. </li>
@@ -166,10 +149,15 @@ item once played), <i>repeat</i> (looping through the playlist), <i>random</i> (
 <b>Other</b>
 <ul>
 <li> <b>!<u>j</u>oinme {token} </b> - join your own channel with {token}.</li>
+<li> <b>!<u>password</u> {password} </b> - change your password, used to access the web interface.</li>
 </ul>
 
-### Admin command
+### Administrative commands
 <ul>
+<li><b>!maxvolume</b> {volume} - set the maximum volume.</li>
+<li><b>!urlwhitelist</b> {url} - whitelist a URL.</li>
+<li><b>!urlwhitelistlist</b> - list whitelisted URLs.</li>
+<li><b>!urlunwhitelist</b> {url} - remove a URL from the whitelist.</li>
 <li><b>!<u>k</u>ill </b> - kill the bot</li>
 <li><b>!update </b> - update the bot</li>
 <li><b>!userban </b> {user}  - ban a user</li>
@@ -177,7 +165,11 @@ item once played), <i>repeat</i> (looping through the playlist), <i>random</i> (
 <li><b>!urlbanlist </b>  - list banned url</li>
 <li><b>!urlban </b> [{url}]  - ban {url} (or current item's url by default) and remove this url from the library.</li>
 <li><b>!urlunban </b> {url}  - unban {url}</li>
-<li><b>!rescan </b> {url}  - rebuild local music file cache</li>
+<li><b>!rescan </b>  - rebuild local music file cache</li>
 <li><b>!dropdatabase</b> - clear the entire database, you will lose all settings and music library.</li>
 </ul>
 
+
+Password-mode web account administration: `!webuseradd <name>`, `!webuserdel <name>`, and `!webuserlist`. Users set their password privately with `!password <password>`.
+
+Additional commands: `!clear` empties the playlist and `!version` reports the running version.

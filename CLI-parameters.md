@@ -1,29 +1,23 @@
-All CLI parameters are documented with `-h`
+Run `uv run botamusique --help` from a source checkout for the current options.
+For an installed wheel, use `botamusique --help` from its activated environment.
 
-```
-azlux@GlaDoS:/botamusique# venv/bin/python3 mumbleBot.py -h
-usage: mumbleBot.py [-h] [--config CONFIG] [--db DB] [--music-db MUSIC_DB] [--lang LANG] [-q] [-v] [-s HOST] [-u USER] [-P PASSWORD] [-T TOKENS] [-p PORT] [-c CHANNEL] [-C CERTIFICATE]
+| Option | Purpose | Environment default |
+| --- | --- | --- |
+| `--config` | Configuration file (default `configuration.ini`) | `BAM_CONFIG_FILE` |
+| `--db` | Settings database | `BAM_DB` |
+| `--music-db` | Music library database | `BAM_MUSIC_DB` |
+| `--lang` | Translation language | |
+| `-q`, `--quiet` | Error logs only | |
+| `-v`, `--verbose` | Debug logs | `BAM_VERBOSE` |
+| `-s`, `--server` | Mumble hostname | `BAM_MUMBLE_SERVER` |
+| `-u`, `--user` | Bot username | `BAM_USER` |
+| `-P`, `--password` | Mumble server password | `BAM_MUMBLE_PASSWORD` |
+| `-T`, `--tokens` | Comma-separated Mumble access tokens | `BAM_TOKENS` |
+| `-p`, `--port` | Mumble port | `BAM_MUMBLE_PORT` |
+| `-c`, `--channel` | Default channel | `BAM_CHANNEL` |
+| `-C`, `--cert` | Bot certificate file | `BAM_CERTIFICATE` |
+| `-b`, `--bandwidth` | Audio bandwidth | `BAM_BANDWIDTH` |
 
-Bot for playing music on Mumble
-
-optional arguments:
-  -h, --help            show this help message and exit
-  --config CONFIG       Load configuration from this file. Default: configuration.ini
-  --db DB               Settings database file
-  --music-db MUSIC_DB   Music library database file
-  --lang LANG           Preferred language. Support nl_NL, es_ES, it_IT, de_DE, zh_CN, ja_JP, fr_FR, en_US
-  -q, --quiet           Only Error logs
-  -v, --verbose         Show debug log
-  -s HOST, --server HOST
-                        Hostname of the Mumble server
-  -u USER, --user USER  Username for the bot
-  -P PASSWORD, --password PASSWORD
-                        Server password, if required
-  -T TOKENS, --tokens TOKENS
-                        Server tokens to enter a channel, if required (multiple entries separated with comma ','
-  -p PORT, --port PORT  Port for the Mumble server
-  -c CHANNEL, --channel CHANNEL
-                        Default channel for the bot
-  -C CERTIFICATE, --cert CERTIFICATE
-                        Certificate file
-```
+CLI values override environment defaults. `BAM_VERBOSE` enables verbosity whenever
+it is present, even if its value is `false`. Unset it to disable that default.
+The packaged entrypoint replaces the old top-level `mumbleBot.py` script.
