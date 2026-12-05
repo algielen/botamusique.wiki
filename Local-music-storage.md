@@ -16,15 +16,28 @@ remove unsupported linked or absolute-path entries.
 
 ## Discovering and playing music
 
-Use `!listfolder` to discover safe folders, including empty ones. Registered upload
-folders appear under their friendly labels; other folders use relative names.
-The root appears as `(root) (.)`. Use `!file .` to add all indexed local music,
-including music in subfolders, or `!file Jazz` to add a listed folder and its descendants.
+Use `!listdir` to discover safe folders, including empty ones. In the updated source
+checkout (unreleased) `!listdir` has aliases `!ld` and `!lsd`, and `!listfolder` keeps
+working as an alias; older releases only have `!listfolder` without the behavior below.
+Registered upload folders at the top level appear under their friendly labels; other
+folders, and all subfolders, use relative names — a subfolder is always shown as
+`parent/subfolder`. The root appears as `(root) (.)`. Use `!file .` to add all indexed
+local music, including music in subfolders, or `!file Jazz` to add a listed folder and
+its descendants.
 
-`!listfolder [pattern]` optionally filters public names with a case-sensitive regular
-expression. Results are sorted, root first, and limited to 50 matches. Narrow the
-pattern if results are omitted. Folder numbers are informational; they do not change
-or populate the `!sl` song shortlist.
+`!listdir [pattern]` optionally filters the displayed names with a case-sensitive
+literal substring (in the unreleased version, regular expressions require
+`allow_user_regex = True` in `configuration.ini`; enabled patterns are capped at
+512 characters and matched with a 5-second timeout). Results are sorted, root first,
+and limited to 50 matches. Narrow
+the pattern if results are omitted. When a folder's only content is a single
+subfolder, the chain is collapsed to the deeper `parent/subfolder` name. Folder
+numbers populate the `!sl` shortlist: `!sl 2` after `!listdir` adds all indexed music
+under the second listed folder.
+
+`!list` (or `!ls`) shows folders and files together in two sections with continuous
+numbering, so `!sl` works on both; `!listfile [pattern]` (aliases `!lf`, `!lsf`) lists
+only files.
 
 `!file <title or keyword>` selects music by title. Duplicate or partial title matches
 produce a shortlist for `!sl`. `!listfile [pattern]` and `!filematch <pattern>` also

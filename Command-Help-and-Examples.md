@@ -14,31 +14,46 @@ To music: !q
 
 ### Discover folders and add local music
 
-`!listfolder` is available in the updated source checkout; older releases may not include it yet.
+In the updated source checkout (unreleased), folder listing is `!listdir` (aliases
+`!ld`, `!lsd`); `!listfolder` keeps working as an alias. Older releases only have
+`!listfolder` without the behavior described below.
 
-Use `!listfolder` to see available folders, or `!listfolder ^Jazz` to filter their
-public names with a case-sensitive regular expression. Root is shown as `(root) (.)`.
-Up to 50 matches are shown; narrow the pattern when entries are omitted.
+Use `!listdir` to see available folders, or `!listdir Jazz` to filter their
+public names. Root is shown as `(root) (.)`.
+
+By default (unreleased change) the optional `[pattern]` of `!list`, `!listdir`,
+`!listfile`, and `!filematch` is matched as a literal, case-sensitive substring,
+not as a regular expression. Set `allow_user_regex = True` in the `[bot]` section
+of `configuration.ini` to restore regex patterns (for example `!listdir ^Jazz`).
+When enabled, patterns are limited to 512 characters and matched with a 5-second
+timeout so a pathological pattern cannot freeze the bot.
+Subfolders are always shown as `parent/subfolder`. When a folder's only content is
+a single subfolder, the chain is collapsed, so a `Marty Robbins` folder containing
+only `Gunfighter Ballads And Trail Songs  Vols. 1 & 2` is listed as
+`Marty Robbins/Gunfighter Ballads And Trail Songs  Vols. 1 & 2`. Up to 50 matches
+are shown; narrow the pattern when entries are omitted.
 
 ```text
-!listfolder
+!listdir
 !file Jazz
 !file .
 ```
 
 `!file Jazz` adds the indexed music in that folder and its subfolders. Use the exact
 listed label or relative folder name without a trailing slash. `!file .` adds all
-indexed local music. Folder numbers cannot be used with `!sl`; listing folders
-leaves the current song shortlist unchanged.
+indexed local music. Folder numbers also work with `!sl`: after `!listdir`, `!sl 2`
+adds all indexed music under the second listed folder.
 
 For individual songs, `!file Yellow` matches a title, first exactly and then by
 keyword. Multiple matches produce a song shortlist; use `!sl 4` to select its fourth
-entry. `!listfile [pattern]` lists files, optionally matching a case-sensitive regex
-against their titles. `!filematch <pattern>` adds all matching titles.
+entry. `!listfile [pattern]` (aliases `!lf`, `!lsf`) lists files, optionally matching
+a case-sensitive regex against their titles. `!filematch <pattern>` adds all matching
+titles. `!list` (or `!ls`) shows folders and files together in two sections with
+continuous numbering, so `!sl` works on both.
 
-Use the full `!listfile` command: `!li` and `!list` are now ambiguous with
-`!listfolder`. See [Local music storage](Local-music-storage) for upload, backup,
-and upgrade details.
+Use the full command names when abbreviating: `!li` is ambiguous between `!list`,
+`!listdir`, and `!listfile`. See [Local music storage](Local-music-storage) for
+upload, backup, and upgrade details.
 
 ### Add Music from URLs
 ```
@@ -105,7 +120,7 @@ Defaults shown below can be customized in `[commands]`. Partial names work only 
 <li> <b>!play </b> (or <b>!p</b>) [{num}] [{start_from}] - resume from pausing / start to play (the num-th song is num if given) </li>
 <li> <b>!<u>pa</u>use </b> - pause </li>
 <li> <b>!<u>st</u>op </b> - stop playing </li>
-<li> <b>!<u>sk</u>ip </b> - jump to the next song </li>
+<li> <b>!<u>sk</u>ip </b> (or <b>!next</b>) - jump to the next song </li>
 <li> <b>!<u>la</u>st </b> - jump to the last song </li>
 <li> <b>!<u>v</u>olume </b> {volume} - get or change the volume (from 0 to 100) </li>
 <li> <b>!<u>m</u>ode </b> [{mode}] - get or set the playback mode, {mode} should be one of <i>one-shot</i> (remove
@@ -138,8 +153,9 @@ item once played), <i>repeat</i> (looping through the playlist), <i>random</i> (
 <b>Music Library</b>
 <ul>
 <li> <b>!<u>se</u>arch </b> {keywords} - find item with {keywords} in the music library, keywords separated by space.</li>
-<li> <b>!<u>listfolder</u></b> [{pattern}] - display available folders, optionally filtered by regex. </li>
-<li> <b>!<u>li</u>stfile </b> [{pattern}] - display list of available files (whose titles match the regex pattern if {pattern} is given) </li>
+<li> <b>!<u>list</u></b> (or <b>!ls</b>) [{pattern}] - display available folders and files, optionally filtered by regex. </li>
+<li> <b>!<u>listdir</u></b> (or <b>!ld</b>, <b>!lsd</b>) [{pattern}] - display available folders (single-subfolder chains collapsed), optionally filtered by regex. </li>
+<li> <b>!<u>li</u>stfile </b> (or <b>!lf</b>, <b>!lsf</b>) [{pattern}] - display list of available files (whose titles match the regex pattern if {pattern} is given) </li>
 <li> <b>!<u>addt</u>ag </b> [{index}] {tags} - add {tags} to {index}-th(current song if {index} is omitted) item on the playlist, tags separated by ",". </li>
 <li> <b>!<u>addt</u>ag </b> * {tags} - add {tags} to all items on the playlist. </li>
 <li> <b>!<u>un</u>tag </b> [{index/*}] {tags}/* - remove {tags}/all tags from {index}-th(current song if {index} is omitted) item on the playlist. </li>
