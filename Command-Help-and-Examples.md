@@ -67,6 +67,8 @@ To music: !q
 ```
 URLs are processed with yt-dlp, including YouTube and SoundCloud. Site support depends on the installed yt-dlp version.
 
+Some content is DRM-protected (e.g. certain SoundCloud tracks or YouTube rentals). The bot cannot download those; it replies that the item is DRM-protected and removes it from the library.
+
 Sometimes, Youtube would update its player. In this case, downloads will fail and you need to update yt-dlp, or ask an administrator to run `!update`. This updates and reloads yt-dlp; updating the bot itself requires reinstalling the release, updating the source checkout, or replacing the container.
 
 ### Add Youtube Playlist
