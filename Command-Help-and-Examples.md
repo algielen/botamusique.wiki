@@ -69,6 +69,35 @@ URLs are processed with yt-dlp, including YouTube and SoundCloud. Site support d
 
 Some content is DRM-protected (e.g. certain SoundCloud tracks or YouTube rentals). The bot cannot download those; it replies that the item is DRM-protected and removes it from the library.
 
+#### Live streams (YouTube, Twitch, ...)
+
+Live broadcasts are detected **automatically** when the URL is added — no separate command is needed. Instead of downloading the media first (a live broadcast never finishes downloading), the bot resolves the direct stream URL with yt-dlp and lets ffmpeg play the stream live, the same way radio stations work.
+
+```
+To music: !url https://www.twitch.tv/somechannel
+(Private) botamusique: Added [LIVE] Some Channel (live) ...
+```
+
+Behavior and limitations of live items:
+
+- Live items are marked with a `[LIVE]` badge in chat and shown as type `Live` in the web interface. A live stream has no duration, so the web progress bar cannot track a position in it (same limitation as radio streams).
+- The `max_track_duration` limit does not apply to live streams (they have no duration).
+- Seeking is not possible on a live stream; `!play {index} {position}` and the web playhead are ignored for live items.
+- Pausing a live stream and resuming rejoins at the live edge (a live broadcast cannot be paused).
+- Stream URLs expire (e.g. YouTube's after ~6 hours). If ffmpeg dies mid-broadcast, the bot automatically re-resolves the stream URL and reconnects (up to 5 consecutive quick failures before giving up).
+- When the broadcast ends, the item is removed from the playlist with a "not live anymore" message. If you add the same URL again after the broadcast ended, it is treated as a regular video (the recording) and downloaded normally.
+- Upcoming streams (premieres that have not started yet) are rejected with a "has not started yet" message.
+
+#### Streaming regular videos instead of downloading (opt-in)
+
+By default, URL items are fully downloaded before playback starts (the historical, stable behavior). Three `[bot]` configuration options control the newer streaming behavior:
+
+- `stream_urls = True` — play URLs as a direct stream (resolved with yt-dlp, played by ffmpeg) instead of downloading first. Playback starts within a few seconds (metadata resolution + stream connect) instead of waiting for the whole download. Seeking works (input seeking), and if the stream connection dies mid-playback, the bot re-resolves the URL and resumes from the current position. Default `False`.
+- **Pipe-mode fallback** — direct streaming hands raw media URLs to ffmpeg, which bypasses yt-dlp's handling of source-specific behavior (e.g. YouTube PO tokens). When no direct URL is fetchable, or direct streaming fails repeatedly mid-playback, the bot automatically falls back to **yt-dlp pipe mode**: yt-dlp fetches the media itself (solving tokens/challenges) and pipes it into ffmpeg. A mid-playback resume in pipe mode decodes from the start and discards up to the current position (late resumes use the background cache file instead). If YouTube changes break direct streaming, updating yt-dlp is the fix — the bot deliberately does not track YouTube's behavior itself.
+- **Original language preferred** — when a video has multiple audio tracks (e.g. YouTube auto-dub, which exposes every dubbed language as a separate track), the bot prefers the video's original-language track over dubbed ones, for streaming, pipe mode and downloads alike.
+- `stream_urls_cache = True` — with `stream_urls`, also download the media to `tmp_folder` in the background while streaming, so replays use the local cache (this matches the classic download-then-cache behavior). The cache size is governed by the existing `tmp_folder_max_size` option. Default `True`. **Live broadcasts (YouTube live, Twitch, ...) are never cached**, even when this option is enabled — caching a live edge would be meaningless.
+- `audio_bitrate` — target audio bitrate in bits/s used to pick the audio quality: the bot selects the lowest available quality at or above this bitrate, for streaming **and** for normal downloads. `0` (default) auto-detects the audio bitrate of the connected Mumble server (its Opus encoder bitrate); set a value to override. When no bitrate is known, the legacy `bestaudio/best` selection is kept. This typically reduces download size a lot (e.g. ~5 MB instead of ~31 MB for a 10-minute video) with no audible loss over Mumble.
+
 Sometimes, Youtube would update its player. In this case, downloads will fail and you need to update yt-dlp, or ask an administrator to run `!update`. This updates and reloads yt-dlp; updating the bot itself requires reinstalling the release, updating the source checkout, or replacing the container.
 
 ### Add Youtube Playlist

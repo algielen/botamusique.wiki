@@ -12,6 +12,7 @@ Configure the bot:
 - [Run botamusique behind a reverse-proxy](https://github.com/algielen/botamusique/wiki/Reverse-proxy-configuration)
 - [Run botamusique with docker](https://github.com/algielen/botamusique/wiki/Docker-install)
 - [All CLI parameters](https://github.com/algielen/botamusique/wiki/CLI-parameters)
+- [Mumble server connection and TLS verification](Mumble-server-connection)
 
 For windows install:
 - [Run Botamusique on Windows](https://github.com/algielen/botamusique/wiki/Windows-dev-environment)

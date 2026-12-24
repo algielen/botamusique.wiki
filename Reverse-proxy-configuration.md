@@ -1,5 +1,11 @@
 The application supports a URL prefix through `X-Script-Name`, the external scheme
-through `X-Scheme`, and the client address through `X-Real-IP`.
+through `X-Scheme`, and the client address through `X-Real-IP`. These headers are only
+honored when the direct peer is in `trusted_proxies` (comma-separated CIDRs, default
+`127.0.0.0/8, ::1` — i.e. a proxy on the same host). If your reverse proxy runs on
+another host, add its address, otherwise the headers are ignored so a directly
+exposed instance cannot be spoofed. When headers are ignored, the bot logs a
+warning once per peer address naming it and pointing at `trusted_proxies`, so an
+upgrade that changes proxy behavior is visible in the log.
 
 Example nginx location inside an existing HTTPS server block:
 
@@ -18,6 +24,7 @@ Configure the bot:
 
 ```ini
 [webinterface]
+# trusted_proxies = 127.0.0.0/8, ::1   # add the proxy host when remote
 enabled = True
 is_web_proxified = True
 listening_addr = 127.0.0.1

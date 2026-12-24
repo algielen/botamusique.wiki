@@ -15,9 +15,17 @@ Send `!web` privately to obtain an access URL. By default the requester must hav
 registered account on the Mumble server. Setting `web_access_requires_registration`
 to `False` also allows unregistered guests to request tokens.
 
+The token page submits the token via a POST form, so it does not appear in the URL.
+API clients can also send the token as `?token=...` in the URL or as an
+`Authorization: Bearer <token>` header.
+
 Tokens expire after `token_ttl` seconds (seven days by default). Requesting a new
 URL revokes the user's previous token and browser sessions based on it. Keep access
 URLs private. Only token hashes are stored in the settings database.
+
+State-changing requests (POST/PUT/PATCH/DELETE) are rejected when the `Origin`/`Referer`
+host does not match the server (CSRF protection). Browser sessions are also bound to
+the current token hash and TTL. Unknown `auth_method` values fail closed (403).
 
 ## Password
 
