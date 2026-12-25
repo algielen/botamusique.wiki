@@ -16,9 +16,9 @@ remove unsupported linked or absolute-path entries.
 
 ## Discovering and playing music
 
-Use `!listdir` to discover safe folders, including empty ones. In the updated source
-checkout (unreleased) `!listdir` has aliases `!ld` and `!lsd`, and `!listfolder` keeps
-working as an alias; older releases only have `!listfolder` without the behavior below.
+Use `!listdir` to discover safe folders, including empty ones. In 8.10.0 and later,
+`!listdir` has aliases `!ld` and `!lsd`, and `!listfolder` keeps working as an alias;
+earlier releases only have `!listfolder` without the behavior below.
 Registered upload folders at the top level appear under their friendly labels; other
 folders, and all subfolders, use relative names — a subfolder is always shown as
 `parent/subfolder`. The root appears as `(root) (.)`. Use `!file .` to add all indexed
@@ -26,8 +26,8 @@ local music, including music in subfolders, or `!file Jazz` to add a listed fold
 its descendants.
 
 `!listdir [pattern]` optionally filters the displayed names with a case-sensitive
-literal substring (in the unreleased version, regular expressions require
-`allow_user_regex = True` in `configuration.ini`; enabled patterns are capped at
+literal substring (regular expressions require `allow_user_regex = True` in
+`configuration.ini`; enabled patterns are capped at
 512 characters and matched with a 5-second timeout). Results are sorted, root first,
 and limited to 50 matches. Narrow
 the pattern if results are omitted. When a folder's only content is a single

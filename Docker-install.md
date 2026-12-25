@@ -56,6 +56,12 @@ After cloning the repository, use the `Dockerfile` file to build the image based
 docker build --tag algielen/botamusique -f Dockerfile .
 ```
 
+The Dockerfile copies only explicit build inputs rather than the whole checkout.
+`.dockerignore` also excludes `.env`, certificate/key files, local configuration,
+and databases. Keep runtime secrets in mounted configuration or Docker/BuildKit
+secrets, not in the build context. If an older image was built while a real `.env`
+was present, rotate its credentials and rebuild the image.
+
 ### Environments Variables
 
 Variables and CLI equivalent (see [CLI parameters wiki](https://github.com/algielen/botamusique/wiki/CLI-parameters)):

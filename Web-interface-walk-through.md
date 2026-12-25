@@ -47,20 +47,20 @@ Actions you can do to an item are shown near (5). They are, from left to right,
 
 - **Download this item**.
 
-- **Remove this item from the library**. For local files this deletes the stored file, subject to the configured deletion policy and safe-path checks. Empty folders are retained.
+- **Remove this item from the library** (administrators only). For local files this deletes the stored file, subject to safe-path checks. Empty folders are retained.
 
 If you move your cursor to the thumbnail (6) of an item, it will become a play button. This button is served as a "preview" function. Once you click, it will add this item below the item being played now on the playlist, and start playing this item immediately.
 
 If more than 10 files match your criteria, the browser will display them in a 10-item-per-page manner. You can switch between pages through pagination in (7).
 
-Button group (8) lists actions that apply to all items that match your criteria, include items on all pages, not just the current page. The "Download All" button will pack all files into a zip file, while "Delete All" will delete all matched items.
+Button group (8) lists actions that apply to all items that match your criteria, include items on all pages, not just the current page. The "Download All" button will pack all files into a zip file, while "Delete All" (administrators only) will delete all matched items.
 
 The rest of the Music Library is forms used to add items into the music library.
 ![Forms](https://user-images.githubusercontent.com/2306637/77824296-9fba8900-713c-11ea-8da7-10e735a0313a.png)
 
 - The *Upload File* form allows one to upload files to your music folder. You can select multiple files in the file selection dialog. The `Upload To` input box specifies where to store these files. Select an existing folder label, or enter a new single folder name. The bot chooses a generated storage directory for new labels and generated filenames for uploads; original filenames become display titles. Arbitrary filesystem paths are not accepted. See [Local music storage](Local-music-storage) for backups and migration.
 
-- The *Add URL* and *Add Radio* forms are used to add youtube, SoundCloud links (or other types of links, as long as yt-dlp supports) and radio links. It will be added to the library and the bottom of the playlist. However, you need to refresh the webpage to see them in the library.
+- The *Add URL* and *Add Radio* forms are used to add youtube, SoundCloud links (or other types of links, as long as yt-dlp supports) and radio links. It will be added to the library and the bottom of the playlist. However, you need to refresh the webpage to see them in the library. Radio metadata probes are size-bounded and malformed metadata is ignored. Web rescan requests share a 30-second coalescing window with automatic lookup-miss refreshes; the explicit administrator `!rescan` command remains immediate.
 
 ## Change the theme
 

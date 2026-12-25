@@ -35,3 +35,8 @@ access_address = https://music.example.com/xana
 Keep the backend reachable only by your trusted proxy. For a proxy in another
 container, use a private shared network and the bot's container address instead of
 loopback. Configure [authentication](Web-interface-auth-methods) for users.
+
+Set `access_address` to the external HTTPS URL so session cookies are marked
+Secure. Browser state-changing requests must have an Origin/Referer whose scheme,
+host, and effective port match that external address; preserve the Host and
+X-Scheme headers shown above.

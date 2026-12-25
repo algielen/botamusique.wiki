@@ -14,14 +14,14 @@ To music: !q
 
 ### Discover folders and add local music
 
-In the updated source checkout (unreleased), folder listing is `!listdir` (aliases
-`!ld`, `!lsd`); `!listfolder` keeps working as an alias. Older releases only have
-`!listfolder` without the behavior described below.
+In 8.10.0 and later, folder listing is `!listdir` (aliases `!ld`, `!lsd`);
+`!listfolder` keeps working as an alias. Earlier releases only have `!listfolder`
+without the behavior described below.
 
 Use `!listdir` to see available folders, or `!listdir Jazz` to filter their
 public names. Root is shown as `(root) (.)`.
 
-By default (unreleased change) the optional `[pattern]` of `!list`, `!listdir`,
+By default, the optional `[pattern]` of `!list`, `!listdir`,
 `!listfile`, and `!filematch` is matched as a literal, case-sensitive substring,
 not as a regular expression. Set `allow_user_regex = True` in the `[bot]` section
 of `configuration.ini` to restore regex patterns (for example `!listdir ^Jazz`).
@@ -65,7 +65,7 @@ To music: !q
 1 ...
 2 (File) Vitamin String Quartet - Shallow
 ```
-URLs are processed with yt-dlp, including YouTube and SoundCloud. Site support depends on the installed yt-dlp version.
+URLs are processed with yt-dlp, including YouTube and SoundCloud. Site support depends on the installed yt-dlp version. URL bans are canonicalized and apply to cached items, radio streams, playlist entries, thumbnails, and secondary stream URLs. Numeric IP variants are normalized, and explicit bans compare resolved hostname aliases when scheme, port, path, and query match; alias resolution is best-effort and does not enable private-network filtering. Private-network destination blocking is opt-in (`url_block_private_networks = True`) to preserve self-hosted streams; use `url_allowed_networks` for trusted CIDRs. yt-dlp and ffmpeg still require a filtering proxy for a hard egress boundary.
 
 Some content is DRM-protected (e.g. certain SoundCloud tracks or YouTube rentals). The bot cannot download those; it replies that the item is DRM-protected and removes it from the library.
 
@@ -105,6 +105,11 @@ Use `!playlist {playlist_url}`.
 
 ### Add Radio
 Use `!radio {radio}`.
+
+Radio description and ICY metadata probes are optional and bounded: JSON responses
+are capped at 64 KiB per endpoint, the ICY interval at 1 MiB, and metadata at
+64 KiB. Malformed headers, JSON, truncation, and non-UTF-8 titles are ignored
+instead of terminating playback or playlist validation.
 
 ### Manage Music by Tagging
 Tagging feature allows you to attach a tag to some files and add them to the playlist all at once. This can be done intuitively with the help of the [web interface](https://github.com/algielen/botamusique/wiki/Web-interface-walk-through).
@@ -178,7 +183,7 @@ item once played), <i>repeat</i> (looping through the playlist), <i>random</i> (
 <li> <b>!<u>yp</u>lay </b> {keywords} - add the first search result of {keywords} into the playlist.</li>
 <li> <b>!<u>sh</u>ortlist </b> (or <b>!sl</b>) {indexes/*} - add {indexes}-th item (or all items if * is given) on the shortlist. </li>
 <li> <b>!rm </b> {num} - remove the num-th song on the playlist </li>
-<li> <b>!<u>rep</u>eat </b> [{num}] - repeat current song {num} (1 by default) times.</li>
+<li> <b>!<u>rep</u>eat </b> [{num}] - repeat current song {num} (1 by default) times, up to 100 and within `max_track_playlist`.</li>
 <li> <b>!<u>ran</u>dom </b> - randomize the playlist.</li>
 </ul>
 <b>Music Library</b>
@@ -191,13 +196,16 @@ item once played), <i>repeat</i> (looping through the playlist), <i>random</i> (
 <li> <b>!<u>addt</u>ag </b> * {tags} - add {tags} to all items on the playlist. </li>
 <li> <b>!<u>un</u>tag </b> [{index/*}] {tags}/* - remove {tags}/all tags from {index}-th(current song if {index} is omitted) item on the playlist. </li>
 <li> <b>!<u>fin</u>dtagged </b> (or <b>!ft</b>) {tags} - find item with {tags} in the music library. </li>
-<li> <b>!<u>del</u>ete </b> {index} - delete {index}-th item on the shortlist from the music library. </li>
+<li> <b>!<u>del</u>ete </b> {index} - delete {index}-th item on the shortlist from the music library (administrators only). </li>
 </ul>
 <b>Other</b>
 <ul>
 <li> <b>!<u>j</u>oinme {token} </b> - join your own channel with {token}.</li>
-<li> <b>!<u>password</u> {password} </b> - change your password, used to access the web interface.</li>
+<li> <b>!me</b> (or <b>!id</b>) - show your own stable Mumble identity privately (new in 8.14.0).</li>
+<li> <b>!<u>password</u> {password} </b> - change your web password (registered Mumble users only); this also revokes existing tokens.</li>
 </ul>
+
+The identity command accepts no target user and requires the full `me` or `id` alias. Its private response includes the stable `id:`/`cert:` key, display name, registration status and user ID, certificate hash, account type, and effective admin status. Use the stable key in `[bot] admin`; the temporary Mumble session ID is not included.
 
 ### Administrative commands
 <ul>
@@ -207,12 +215,12 @@ item once played), <i>repeat</i> (looping through the playlist), <i>random</i> (
 <li><b>!urlunwhitelist</b> {url} - remove a URL from the whitelist.</li>
 <li><b>!<u>k</u>ill </b> - kill the bot</li>
 <li><b>!update </b> - update the bot</li>
-<li><b>!userban </b> {user}  - ban a user</li>
-<li><b>!userunban </b> {user}  - unban a user</li>
+<li><b>!userban </b> {user}  - ban a user by stable identity or an unambiguous connected display name; names without a stable identity are rejected</li>
+<li><b>!userunban </b> {user}  - unban a user by the same identity rules</li>
 <li><b>!urlbanlist </b>  - list banned url</li>
 <li><b>!urlban </b> [{url}]  - ban {url} (or current item's url by default) and remove this url from the library.</li>
 <li><b>!urlunban </b> {url}  - unban {url}</li>
-<li><b>!rescan </b>  - rebuild local music file cache</li>
+<li><b>!rescan </b>  - rebuild local music file cache immediately (administrators only). Automatic lookup-miss refreshes and web rescan requests are coalesced to one full rescan per 30 seconds.</li>
 <li><b>!dropdatabase</b> - clear the entire database, you will lose all settings and music library.</li>
 </ul>
 

@@ -62,3 +62,33 @@ Client-certificate authentication continues to work through the existing
 `certificate` option (`-C` / `BAM_CERTIFICATE`); it is independent of server
 verification. If verification fails, the bot logs the TLS error and does not
 connect (fail closed).
+
+## Administrator identities (8.14.0)
+
+Administrative commands and web-account ownership use registered Mumble user IDs,
+not display names. Configure administrators in `configuration.ini` as:
+
+```ini
+[bot]
+admin = id:1;id:2;
+```
+
+`cert:<certificate_hash>` is accepted for certificate-based identities, and
+`config:<name>` can explicitly identify a web-config identity. Legacy display-name
+entries are **not** credentials and fail closed: a registered user claiming an old
+name must not inherit administrator privileges. Only an already-established
+explicit `admin_identity` mapping is honored, and it remains authoritative across
+renames. Back up the settings database before upgrading and review every legacy
+entry.
+
+After upgrading, start the bot once with the existing configuration. Send `!me`
+or `!id` (no administrator rights required) to receive your own stable key
+privately, together with your display name, registration/user ID, certificate
+hash, account type, and effective admin status. Then replace each bare name with
+the corresponding `id:`/`cert:` entry and restart. The command accepts no target
+user, so it cannot be used to enumerate other users' identities.
+
+This administrator compatibility rule is separate from web-account migration:
+`!web` and `!password` also refuse to transfer a bare legacy web account merely
+because a registered user currently has the same display name. See
+[Web interface auth methods](Web-interface-auth-methods) for the upgrade caveat.
